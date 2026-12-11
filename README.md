@@ -24,6 +24,7 @@ A 100% software, reproducible Agent-Based Model (ABM) in Python simulating house
 | [`experiments.py`](experiments.py) | Full E1–E6 Monte Carlo suite across 30 common random seeds with multiprocessing |
 | [`robustness.py`](robustness.py) | Structural robustness across 4 `(b0, b2, b3)` parameter sets with Spearman rank correlations |
 | [`analysis.py`](analysis.py) | Kruskal-Wallis, Bonferroni-corrected Mann-Whitney U, 95% CIs, Cliff's delta, 8 300-dpi plots, and `results_summary.md` |
+| [`app.py`](app.py) | Interactive Streamlit UI: live 5,000-agent simulator, RQ1–RQ4 figures/tables, ODD viewer, and viva demo guide |
 | [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) | Complete ~8–10 minute presentation & live terminal demo script with Q&A cheat sheet |
 | [`results/`](results/) | All CSV outputs (`results.csv`, `e1`–`e6`, `stats_*.csv`, `robustness.csv`) and [`results/results_summary.md`](results/results_summary.md) |
 | [`results/figures/`](results/figures/) | Eight publication-ready 300-dpi PNG figures (`fig1`–`fig8`) |
@@ -64,6 +65,9 @@ A 100% software, reproducible Agent-Based Model (ABM) in Python simulating house
 
 ```bash
 pip install -r requirements.txt
+
+# Launch the interactive web UI (recommended for live demo)
+streamlit run app.py
 
 # 1. Run unit tests
 pytest simulation.py -v
