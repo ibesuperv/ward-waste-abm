@@ -161,7 +161,7 @@ def build_trajectory_chart(df_pol: pd.DataFrame, df_base: pd.DataFrame, label: s
             ),
             tooltip=["Month:Q", "Series:N", alt.Tooltip("Segregation (%):Q", format=".2f")],
         )
-        .properties(title="1. Source Segregation Trajectory vs. Baseline", height=290)
+        .properties(height=280)
         .interactive()
     )
 
@@ -198,7 +198,7 @@ def build_income_chart(df_pol: pd.DataFrame, df_base: pd.DataFrame, label: str) 
                 alt.Tooltip("Mean HH Cost (INR/mo):Q", format=".2f"),
             ],
         )
-        .properties(title=f"2. Income-Group Equity (Month {int(fin_p['month'])})", height=290)
+        .properties(height=280)
     )
 
 
@@ -230,7 +230,7 @@ def build_contam_cost_chart(df_pol: pd.DataFrame) -> alt.Chart:
             ),
             tooltip=["Month:Q", "Metric:N", alt.Tooltip("Value:Q", format=".2f")],
         )
-        .properties(title="3. Bin Contamination & Household Cost Dynamics", height=275)
+        .properties(height=265)
         .interactive()
     )
 
@@ -356,12 +356,15 @@ def main() -> None:
     # ---------------- 2x2 INTERACTIVE GRAPHICAL PLOT GRID ----------------
     row1_left, row1_right = st.columns(2)
     with row1_left:
+        st.markdown("**1. Source Segregation Trajectory vs. Baseline**")
         st.altair_chart(build_trajectory_chart(df_pol, df_base, active_label), width="stretch")
     with row1_right:
+        st.markdown(f"**2. Income-Group Equity (Month {n_months})**")
         st.altair_chart(build_income_chart(df_pol, df_base, active_label), width="stretch")
 
     row2_left, row2_right = st.columns(2)
     with row2_left:
+        st.markdown("**3. Bin Contamination & Household Cost Dynamics**")
         st.altair_chart(build_contam_cost_chart(df_pol), width="stretch")
     with row2_right:
         st.markdown("**4. Spatial-Social Network State (200-Household Sample)**")
